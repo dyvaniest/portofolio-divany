@@ -1,11 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap');
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+:root {
+  --slate-ink: #1e293b;
+  --electric-blue: #3b82f6;
+  --coral-pink: #f43f5e;
+  --mint-emerald: #10b981;
+  --sunny-yellow: #facc15;
+  --vivid-purple: #8b5cf6;
 }
 
 html {
@@ -19,6 +28,346 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.portfolio-app {
+  position: relative;
+  isolation: isolate;
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(circle, rgba(30, 41, 59, 0.17) 1px, transparent 1.2px),
+    linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px, 96px 96px, 96px 96px;
+}
+
+.portfolio-app main section:nth-of-type(1) {
+  background:
+    radial-gradient(circle at 82% 20%, rgba(250, 204, 21, 0.30), transparent 14rem),
+    radial-gradient(circle at 8% 70%, rgba(16, 185, 129, 0.14), transparent 16rem);
+}
+
+.portfolio-app main section:nth-of-type(2) {
+  background:
+    linear-gradient(135deg, rgba(59, 130, 246, 0.10), transparent 40%),
+    linear-gradient(315deg, rgba(244, 63, 94, 0.08), transparent 35%);
+}
+
+.portfolio-app main section:nth-of-type(3) {
+  background:
+    radial-gradient(circle at 92% 20%, rgba(139, 92, 246, 0.11), transparent 18rem),
+    radial-gradient(circle at 5% 80%, rgba(250, 204, 21, 0.16), transparent 14rem);
+}
+
+.portfolio-app main section:nth-of-type(4) {
+  background:
+    linear-gradient(135deg, rgba(16, 185, 129, 0.10), transparent 42%),
+    linear-gradient(315deg, rgba(59, 130, 246, 0.09), transparent 38%);
+}
+
+.portfolio-app main section:nth-of-type(5) {
+  background:
+    radial-gradient(circle at 15% 25%, rgba(244, 63, 94, 0.10), transparent 16rem),
+    radial-gradient(circle at 85% 70%, rgba(250, 204, 21, 0.12), transparent 15rem);
+}
+
+.portfolio-app main section:nth-of-type(6) {
+  background:
+    linear-gradient(135deg, rgba(139, 92, 246, 0.10), transparent 40%),
+    linear-gradient(315deg, rgba(16, 185, 129, 0.10), transparent 38%);
+}
+
+.portfolio-app h1,
+.portfolio-app h2,
+.portfolio-app h3,
+.portfolio-app h4 {
+  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+}
+
+.portfolio-app section {
+  position: relative;
+}
+
+.portfolio-app main section:nth-of-type(even)::before {
+  content: '';
+  position: absolute;
+  left: 1.25rem;
+  top: 3.5rem;
+  width: 4.5rem;
+  height: 0.45rem;
+  border: 2px solid var(--slate-ink);
+  border-radius: 999px;
+  background: var(--sunny-yellow);
+  box-shadow: 5px 5px 0 var(--slate-ink);
+  transform: rotate(-4deg);
+}
+
+.portfolio-app header.fixed {
+  border: 0;
+  border-bottom: 2px solid var(--slate-ink);
+  background: rgba(248, 250, 252, 0.92);
+  box-shadow: 0 5px 0 rgba(30, 41, 59, 0.06);
+}
+
+.portfolio-app header.fixed nav a:first-child > span:first-child {
+  border: 2px solid var(--slate-ink);
+  border-radius: 10px;
+  background: var(--sunny-yellow);
+  color: var(--slate-ink);
+  box-shadow: 3px 3px 0 var(--slate-ink);
+}
+
+.portfolio-app main article[class*="rounded-"],
+.portfolio-app main form[class*="rounded-"] {
+  border: 2px solid var(--slate-ink);
+  box-shadow: 7px 7px 0 rgba(30, 41, 59, 0.10);
+}
+
+.portfolio-app main article[class*="rounded-"]:hover {
+  box-shadow: 9px 9px 0 rgba(59, 130, 246, 0.16);
+}
+
+#home h1 span {
+  color: var(--electric-blue);
+  text-shadow: 3px 3px 0 var(--sunny-yellow);
+}
+
+#home > div:last-child > div:first-child > div:last-of-type a {
+  border: 2px solid var(--slate-ink);
+  box-shadow: 4px 4px 0 var(--slate-ink);
+}
+
+#home a[href="#projects"] {
+  border: 2px solid var(--slate-ink);
+  background: var(--sunny-yellow);
+  color: var(--slate-ink);
+  box-shadow: 5px 5px 0 var(--slate-ink);
+}
+
+#home a[href="#projects"]:hover {
+  background: var(--electric-blue);
+  color: white;
+  transform: translate(-1px, -1px);
+  box-shadow: 7px 7px 0 var(--slate-ink);
+}
+
+#home a[href="#contact"] {
+  border: 2px solid var(--slate-ink);
+  background: white;
+  color: var(--slate-ink);
+  box-shadow: 5px 5px 0 var(--slate-ink);
+}
+
+#home a[href="#contact"]:hover {
+  background: var(--mint-emerald);
+}
+
+#home article,
+#home article > div:first-child,
+#home article > div:last-child {
+  border-color: var(--slate-ink);
+}
+
+#home article {
+  background:
+    linear-gradient(135deg, rgba(59, 130, 246, 0.08), transparent 55%),
+    white;
+  box-shadow: 10px 10px 0 var(--slate-ink);
+}
+
+#projects article:nth-child(6n + 1) {
+  background: linear-gradient(145deg, #eff6ff, #fff 72%);
+  border-top: 8px solid var(--electric-blue);
+}
+
+#projects article:nth-child(6n + 2) {
+  background: linear-gradient(145deg, #fff1f2, #fff 72%);
+  border-top: 8px solid var(--coral-pink);
+}
+
+#projects article:nth-child(6n + 3) {
+  background: linear-gradient(145deg, #ecfdf5, #fff 72%);
+  border-top: 8px solid var(--mint-emerald);
+}
+
+#projects article:nth-child(6n + 4) {
+  background: linear-gradient(145deg, #fffbeb, #fff 72%);
+  border-top: 8px solid var(--sunny-yellow);
+}
+
+#projects article:nth-child(6n + 5) {
+  background: linear-gradient(145deg, #f5f3ff, #fff 72%);
+  border-top: 8px solid var(--vivid-purple);
+}
+
+#projects article:nth-child(6n) {
+  background: linear-gradient(145deg, #ecfeff, #fff 72%);
+  border-top: 8px solid #06b6d4;
+}
+
+#projects button[aria-pressed="true"] {
+  background: var(--electric-blue);
+  border-color: var(--slate-ink);
+  color: white;
+  box-shadow: 3px 3px 0 var(--slate-ink);
+}
+
+#experience article:nth-child(3n + 1) {
+  border-left: 8px solid var(--electric-blue);
+  padding-left: 1.25rem;
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.08), transparent);
+}
+
+#experience article:nth-child(3n + 2) {
+  border-left: 8px solid var(--coral-pink);
+  padding-left: 1.25rem;
+  background: linear-gradient(90deg, rgba(244, 63, 94, 0.07), transparent);
+}
+
+#experience article:nth-child(3n) {
+  border-left: 8px solid var(--mint-emerald);
+  padding-left: 1.25rem;
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.07), transparent);
+}
+
+#skills article:nth-of-type(3n + 1),
+#skills article:nth-of-type(3n + 1) {
+  background: linear-gradient(145deg, #eff6ff, #fff);
+  border-top: 7px solid var(--electric-blue);
+}
+
+#skills article:nth-of-type(3n + 2) {
+  background: linear-gradient(145deg, #ecfdf5, #fff);
+  border-top: 7px solid var(--mint-emerald);
+}
+
+#skills article:nth-of-type(3n) {
+  background: linear-gradient(145deg, #fff1f2, #fff);
+  border-top: 7px solid var(--coral-pink);
+}
+
+#contact form,
+#contact form + div,
+#contact form[class*="rounded-"] {
+  background:
+    linear-gradient(145deg, rgba(250, 204, 21, 0.12), transparent 45%),
+    #fff;
+  border: 2px solid var(--slate-ink);
+  box-shadow: 9px 9px 0 var(--slate-ink);
+}
+
+#contact button[type="submit"] {
+  border: 2px solid var(--slate-ink);
+  background: var(--coral-pink);
+  color: white;
+  box-shadow: 5px 5px 0 var(--slate-ink);
+}
+
+#contact button[type="submit"]:hover {
+  background: var(--vivid-purple);
+  box-shadow: 7px 7px 0 var(--slate-ink);
+  transform: translate(-1px, -1px);
+}
+
+.portfolio-app main button[class*="rounded-full"] {
+  border-width: 2px;
+  border-color: var(--slate-ink);
+}
+
+.circuit-decoration {
+  position: absolute;
+  z-index: -1;
+  width: 190px;
+  height: 190px;
+  opacity: 0.28;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 47%, var(--electric-blue) 47%, var(--electric-blue) 53%, transparent 53%) 0 40px / 100% 2px no-repeat,
+    linear-gradient(90deg, transparent 47%, var(--vivid-purple) 47%, var(--vivid-purple) 53%, transparent 53%) 0 110px / 100% 2px no-repeat,
+    radial-gradient(circle, var(--coral-pink) 0 4px, transparent 5px) 36px 36px / 100% 100% no-repeat,
+    radial-gradient(circle, var(--mint-emerald) 0 4px, transparent 5px) 150px 106px / 100% 100% no-repeat;
+}
+
+.circuit-decoration-left {
+  left: -85px;
+  top: 210px;
+  transform: rotate(28deg);
+}
+
+.circuit-decoration-right {
+  right: -95px;
+  top: 820px;
+  transform: rotate(-32deg);
+}
+
+.desktop-status-pill {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 2px solid var(--slate-ink);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 4px 4px 0 var(--slate-ink);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--slate-ink);
+}
+
+.desktop-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1px solid var(--slate-ink);
+  border-radius: 999px;
+}
+
+.desktop-dot-red { background: var(--coral-pink); }
+.desktop-dot-yellow { background: var(--sunny-yellow); }
+.desktop-dot-green { background: var(--mint-emerald); }
+
+.dark .portfolio-app,
+.portfolio-app.dark {
+  background-color: #0f172a;
+  background-image:
+    radial-gradient(circle, rgba(148, 163, 184, 0.18) 1px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+.dark .portfolio-app main section,
+.portfolio-app.dark main section {
+  background-blend-mode: screen;
+}
+
+.dark .portfolio-app main article[class*="rounded-"],
+.dark .portfolio-app main form[class*="rounded-"],
+.portfolio-app.dark main article[class*="rounded-"],
+.portfolio-app.dark main form[class*="rounded-"] {
+  border-color: rgba(248, 250, 252, 0.75);
+  box-shadow: 7px 7px 0 rgba(59, 130, 246, 0.25);
+}
+
+.dark #projects article:nth-child(6n + 1),
+.dark #projects article:nth-child(6n + 2),
+.dark #projects article:nth-child(6n + 3),
+.dark #projects article:nth-child(6n + 4),
+.dark #projects article:nth-child(6n + 5),
+.dark #projects article:nth-child(6n) {
+  background: #0f172a;
+}
+
+.dark #skills article:nth-of-type(3n + 1),
+.dark #skills article:nth-of-type(3n + 2),
+.dark #skills article:nth-of-type(3n) {
+  background: #0f172a;
+}
+
+.dark #contact form {
+  background: #0f172a;
 }
 
 ::selection {

@@ -11,7 +11,7 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 
 function App() {
-  const [theme, setTheme] = useState('dark')
+  const [theme, setTheme] = useState('light')
   const [toast, setToast] = useState('')
 
   const copyEmail = async () => {
@@ -26,7 +26,15 @@ function App() {
 
   return (
     <div className={theme === 'dark' ? 'dark' : ''}>
-      <div className="min-h-screen bg-sky-50 text-slate-700 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-300">
+      <div className="portfolio-app min-h-screen text-slate-700 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-300">
+        <div className="circuit-decoration circuit-decoration-left" aria-hidden="true" />
+        <div className="circuit-decoration circuit-decoration-right" aria-hidden="true" />
+        <div className="desktop-status-pill" aria-hidden="true">
+          <span className="desktop-dot desktop-dot-red" />
+          <span className="desktop-dot desktop-dot-yellow" />
+          <span className="desktop-dot desktop-dot-green" />
+          <span>PORTFOLIO.EXE</span>
+        </div>
         <Navbar theme={theme} onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
         <main>
           <Hero onCopyEmail={copyEmail} />
